@@ -6,7 +6,7 @@
   <title>رسوئی | چوک اعظم — ڈیجیٹل مینو</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-cream: #f4f7f1;
@@ -30,20 +30,15 @@
       padding: 0;
     }
 
-    body {
+    html, body {
+      direction: rtl;
+      unicode-bidi: isolate;
       background-color: var(--bg-cream);
       color: var(--text-main);
       font-family: var(--font-urdu-body);
-      font-weight: 700;
-      line-height: 2.05;
+      font-size: 16px;
+      line-height: 1.95;
       padding-bottom: 110px;
-    }
-
-    .display-badge,
-    .brand-en-tag {
-      font-family: var(--font-urdu-body);
-      font-weight: 700;
-      letter-spacing: 0.4px;
     }
 
     header.hero {
@@ -59,22 +54,24 @@
       margin: 0 auto;
     }
 
-    .brand-en-tag {
+    .brand-tag {
       display: inline-block;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #fff3cc;
+      font-family: var(--font-urdu-head);
       font-size: 0.95rem;
+      font-weight: 700;
       padding: 4px 14px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
 
     h1.brand-title {
-      font-family: var(--font-urdu-body);
-      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-family: var(--font-urdu-head);
+      font-size: clamp(1.9rem, 4.5vw, 2.85rem);
       font-weight: 700;
-      line-height: 1.7;
+      line-height: 1.75;
       margin-bottom: 6px;
     }
 
@@ -117,11 +114,12 @@
     }
 
     .section-heading {
-      font-family: var(--font-urdu-body);
-      font-size: 1.4rem;
+      font-family: var(--font-urdu-head);
+      font-size: 1.35rem;
       font-weight: 700;
       color: var(--green-dark);
       margin-bottom: 12px;
+      line-height: 1.75;
     }
 
     .category-buttons {
@@ -138,10 +136,11 @@
       color: var(--green-dark);
       border: 2px solid var(--green-main);
       border-radius: 12px;
-      padding: 9px 16px;
-      font-family: var(--font-urdu-body);
-      font-size: 1.08rem;
+      padding: 8px 16px;
+      font-family: var(--font-urdu-head);
+      font-size: 1.02rem;
       font-weight: 700;
+      line-height: 1.7;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -217,16 +216,17 @@
     }
 
     .item-title {
-      font-family: var(--font-urdu-body);
-      font-size: 1.35rem;
+      font-family: var(--font-urdu-head);
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--green-dark);
       margin-bottom: 4px;
+      line-height: 1.75;
     }
 
     .item-desc {
       font-family: var(--font-urdu-body);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
       margin-bottom: 12px;
     }
@@ -243,8 +243,10 @@
     .item-price {
       font-family: var(--font-urdu-body);
       font-weight: 700;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: var(--green-main);
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
     .qty-controls {
@@ -268,10 +270,12 @@
 
     .qty-btn.add-main {
       width: auto;
-      padding: 0 12px;
+      padding: 4px 12px;
+      height: auto;
       font-family: var(--font-urdu-body);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
+      line-height: 1.65;
       background: var(--green-main);
       color: #ffffff;
     }
@@ -291,11 +295,12 @@
     }
 
     .order-panel h2 {
-      font-family: var(--font-urdu-body);
-      font-size: 1.55rem;
+      font-family: var(--font-urdu-head);
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--green-dark);
       margin-bottom: 12px;
+      line-height: 1.75;
     }
 
     .cart-items-list {
@@ -311,13 +316,13 @@
       align-items: center;
       padding: 6px 0;
       font-family: var(--font-urdu-body);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     .empty-cart {
       font-family: var(--font-urdu-body);
       color: var(--text-muted);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       padding: 8px 0;
     }
 
@@ -325,7 +330,7 @@
       display: flex;
       justify-content: space-between;
       font-family: var(--font-urdu-body);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--green-dark);
       margin-bottom: 14px;
@@ -341,7 +346,7 @@
     .form-group label {
       display: block;
       font-family: var(--font-urdu-body);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       margin-bottom: 4px;
       color: var(--green-dark);
@@ -356,6 +361,7 @@
       font-family: var(--font-urdu-body);
       font-size: 0.95rem;
       background: #fbfdfb;
+      color: var(--text-main);
     }
 
     .action-row {
@@ -369,11 +375,12 @@
       background: var(--surface-soft);
       color: var(--green-dark);
       border: 1.5px solid var(--green-main);
-      padding: 10px 16px;
+      padding: 8px 16px;
       border-radius: 12px;
       font-family: var(--font-urdu-body);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 700;
+      line-height: 1.7;
       cursor: pointer;
     }
 
@@ -381,11 +388,12 @@
       background: #128c7e;
       color: #ffffff;
       border: none;
-      padding: 11px 20px;
+      padding: 9px 20px;
       border-radius: 12px;
-      font-family: var(--font-urdu-body);
-      font-size: 1.15rem;
+      font-family: var(--font-urdu-head);
+      font-size: 1.08rem;
       font-weight: 700;
+      line-height: 1.7;
       cursor: pointer;
       flex: 1;
       min-width: 220px;
@@ -415,7 +423,7 @@
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <span class="brand-en-tag">رسوئی • چوک اعظم</span>
+      <span class="brand-tag">رسوئی • چوک اعظم</span>
       <h1 class="brand-title">رسوئی — تازہ اور معیاری کھانے</h1>
       <p class="hero-subtitle">لے روڈ، چوک اعظم • خوش ذائقہ مصالحوں اور بہترین معیار کے ساتھ</p>
       <div class="hero-pills">
