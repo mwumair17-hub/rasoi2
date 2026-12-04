@@ -1,799 +1,1133 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="ur" dir="rtl" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رسوئی | چوک اعظم — ڈیجیٹل مینو</title>
+  <meta name="google" content="notranslate" />
+  <title>رسوئی - RASOI Restaurant & Cafe</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-cream: #f4f7f1;
+      --bg: #fffdf5;
       --surface: #ffffff;
-      --surface-soft: #eaf1e6;
-      --green-dark: #14452f;
-      --green-main: #1f6f4a;
-      --green-light: #2e8b57;
-      --accent-gold: #c89d3c;
-      --text-main: #18221d;
-      --text-muted: #52635a;
-      --border: #d5e2d2;
-      --shadow: 0 10px 26px rgba(20, 69, 47, 0.08);
-      --font-urdu-head: 'Noto Nastaliq Urdu', 'Gulzar', 'Noto Sans Arabic', sans-serif;
-      --font-urdu-body: 'Noto Sans Arabic', 'Noto Nastaliq Urdu', sans-serif;
+      --jamni: #4a1259;
+      --jamni-dark: #2c0736;
+      --gold: #facc15;
+      --gold-light: #fef9c3;
+      --muted: #57534e;
+      --border: #f3e8c8;
+      --wa: #16a34a;
+      --shadow-sm: 0 4px 12px rgba(74, 18, 89, 0.06);
+      --shadow-md: 0 10px 25px rgba(74, 18, 89, 0.14);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Nastaliq Urdu", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--jamni-dark);
+      line-height: 1.85;
+      padding-bottom: 100px;
     }
 
-    html, body {
-      direction: rtl;
+    .ltr-num {
       unicode-bidi: isolate;
-      background-color: var(--bg-cream);
-      color: var(--text-main);
-      font-family: var(--font-urdu-body);
-      font-size: 16px;
-      line-height: 1.95;
-      padding-bottom: 110px;
-    }
-
-    header.hero {
-      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 65%, var(--green-light) 100%);
-      color: #ffffff;
-      padding: 28px 18px 34px;
-      text-align: center;
-      border-bottom: 4px solid var(--accent-gold);
-    }
-
-    .hero-inner {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .brand-tag {
+      direction: ltr;
       display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #fff3cc;
-      font-family: var(--font-urdu-head);
-      font-size: 0.95rem;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
     }
 
-    h1.brand-title {
-      font-family: var(--font-urdu-head);
-      font-size: clamp(1.9rem, 4.5vw, 2.85rem);
-      font-weight: 700;
-      line-height: 1.75;
-      margin-bottom: 6px;
+    header {
+      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
+      color: var(--jamni-dark);
+      padding: 18px 16px 22px;
+      text-align: center;
+      border-bottom: 5px solid var(--jamni);
+      box-shadow: var(--shadow-md);
     }
 
-    .hero-subtitle {
-      font-family: var(--font-urdu-body);
-      font-size: 1.05rem;
-      color: #e8f5ee;
-      margin-bottom: 14px;
-    }
-
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      font-size: 0.92rem;
-    }
-
-    .pill {
-      font-family: var(--font-urdu-body);
-      background: rgba(255, 255, 255, 0.14);
-      padding: 5px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 22px 16px;
-    }
-
-    .category-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
-    }
-
-    .section-heading {
-      font-family: var(--font-urdu-head);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--green-dark);
-      margin-bottom: 12px;
-      line-height: 1.75;
-    }
-
-    .category-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .cat-btn {
+    .brand-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--surface-soft);
-      color: var(--green-dark);
-      border: 2px solid var(--green-main);
-      border-radius: 12px;
-      padding: 8px 16px;
-      font-family: var(--font-urdu-head);
-      font-size: 1.02rem;
-      font-weight: 700;
-      line-height: 1.7;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      gap: 6px;
+      background: rgba(74, 18, 89, 0.10);
+      border: 1.5px solid var(--jamni);
+      color: var(--jamni-dark);
+      padding: 3px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.4;
     }
 
-    .cat-btn:hover {
-      background: #dcead7;
+    .top-banner-wrap {
+      max-width: 520px;
+      margin: 0 auto 8px;
+    }
+
+    .top-banner-img {
+      display: block;
+      max-width: 100%;
+      max-height: 190px;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 14px;
+      mix-blend-mode: multiply;
+    }
+
+    header .sub {
+      font-size: 0.94rem;
+      color: var(--jamni);
+      font-weight: 800;
+      margin-top: 2px;
+      line-height: 1.6;
+    }
+
+    .location-strip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: var(--jamni-dark);
+      color: #fde047;
+      font-size: 0.85rem;
+      font-weight: 800;
+      border: 1.5px solid var(--jamni);
+      box-shadow: 0 4px 12px rgba(44, 7, 54, 0.16);
+      line-height: 1.5;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .pill-wa { background: var(--wa); color: #fff; }
+    .pill-qr { background: var(--jamni-dark); color: #fde047; }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 245, 0.97);
+      border-bottom: 2px solid #f1dfab;
+      padding: 10px 0 10px;
+      box-shadow: 0 4px 12px rgba(74, 18, 89, 0.05);
+    }
+
+    .controls {
+      max-width: 1120px;
+      margin: 0 auto 10px;
+      padding: 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-wrap span {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 8px 38px 8px 14px;
+      border: 2px solid #e5d49f;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--jamni-dark);
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--jamni);
+    }
+
+    .cat-bar-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 14px 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-nav-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 12px;
+      border: 2px solid var(--jamni);
+      background: linear-gradient(135deg, #fef9c3, #fde047);
+      color: var(--jamni-dark);
+      font-weight: 900;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .cat-nav-btn:hover {
+      background: var(--jamni-dark);
+      color: #fde047;
       transform: translateY(-1px);
     }
 
+    .cats {
+      flex: 1;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      touch-action: pan-x;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      border: 1.5px solid #e5d49f;
+      background: #fff;
+      color: var(--jamni-dark);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
     .cat-btn.active {
-      background: var(--green-main);
-      color: #ffffff;
-      border-color: var(--green-dark);
-      box-shadow: 0 6px 14px rgba(31, 111, 74, 0.25);
+      background: linear-gradient(135deg, #fde047, #eab308);
+      color: var(--jamni-dark);
+      border: 2px solid var(--jamni);
+      font-weight: 900;
     }
 
-    .menu-grid {
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px 14px 0;
+    }
+
+    .section-header {
+      margin: 24px 0 14px;
+      padding: 10px 16px;
+      background: linear-gradient(90deg, rgba(250,204,21,0.32), rgba(234,179,8,0.12));
+      border-right: 5px solid var(--jamni);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--jamni-dark);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.5;
+    }
+
+    .section-count {
+      background: #fff;
+      color: var(--jamni);
+      border: 1.5px solid var(--jamni);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-      margin-bottom: 26px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
     }
 
-    .menu-card {
+    .item-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .menu-card:hover {
-      transform: translateY(-3px);
-    }
-
-    .card-img-wrap {
-      position: relative;
-      height: 175px;
-      background: var(--surface-soft);
-      overflow: hidden;
-    }
-
-    .card-img-wrap img {
+    .dish-photo {
       width: 100%;
-      height: 100%;
+      height: 165px;
       object-fit: cover;
+      border-radius: 12px;
+      border: 1.5px solid #f1dfab;
       display: block;
     }
 
-    .cat-tag {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(20, 69, 47, 0.9);
-      color: #ffffff;
-      font-family: var(--font-urdu-body);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .card-body {
-      padding: 14px 16px 16px;
-      flex: 1;
+    .item-top {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
 
-    .item-title {
-      font-family: var(--font-urdu-head);
+    .dish-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #fef9c3, #fde047);
+      border: 1.5px solid var(--jamni);
+      color: var(--jamni-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--green-dark);
-      margin-bottom: 4px;
-      line-height: 1.75;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--jamni-dark);
+      line-height: 1.65;
     }
 
     .item-desc {
-      font-family: var(--font-urdu-body);
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.6;
     }
 
-    .card-footer {
+    .price-row {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e5d49f;
+    }
+
+    .add-btn {
+      flex: 1 1 115px;
+      background: var(--gold-light);
+      border: 1.5px solid #ca8a04;
+      color: var(--jamni-dark);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-family: inherit;
+      line-height: 1.5;
+    }
+
+    .add-btn:hover {
+      background: var(--gold);
+      border-color: var(--jamni);
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      max-width: 1096px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #fde047, #eab308);
+      color: var(--jamni-dark);
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 2.5px solid var(--jamni);
+      display: flex;
       justify-content: space-between;
-      gap: 10px;
-      border-top: 1px dashed var(--border);
-      padding-top: 10px;
+      align-items: center;
+      z-index: 50;
+      box-shadow: 0 10px 28px rgba(74, 18, 89, 0.22);
     }
 
-    .item-price {
-      font-family: var(--font-urdu-body);
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--green-main);
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-
-    .qty-controls {
+    .cart-info {
       display: flex;
       align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--jamni-dark);
+      line-height: 1.5;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      line-height: 1.4;
+    }
+
+    .btn-accent { background: var(--jamni-dark); color: #fde047; }
+    .btn-success { background: var(--wa); color: #fff; }
+    .btn-loc { background: var(--jamni); color: #fde047; padding: 7px 13px; font-size: 0.82rem; margin-top: 7px; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 7, 54, 0.65);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      color: var(--jamni-dark);
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      padding: 20px;
+      border-top: 5px solid var(--jamni);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal h2 { color: var(--jamni-dark); font-size: 1.15rem; font-weight: 900; line-height: 1.5; }
+
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
       gap: 8px;
     }
 
+    .qty-controls { display: flex; align-items: center; gap: 7px; }
     .qty-btn {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
-      border: 1px solid var(--green-main);
-      background: var(--surface-soft);
-      color: var(--green-dark);
-      font-size: 1.1rem;
-      font-weight: 700;
+      border: 1.5px solid var(--jamni);
+      background: #fef9c3;
+      color: var(--jamni-dark);
+      font-weight: 900;
       cursor: pointer;
-      line-height: 1;
     }
 
-    .qty-btn.add-main {
-      width: auto;
-      padding: 4px 12px;
-      height: auto;
-      font-family: var(--font-urdu-body);
-      font-size: 0.92rem;
-      font-weight: 700;
-      line-height: 1.65;
-      background: var(--green-main);
-      color: #ffffff;
-    }
-
-    .qty-val {
-      min-width: 22px;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    .order-panel {
-      background: var(--surface);
-      border: 2px solid var(--green-main);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .order-panel h2 {
-      font-family: var(--font-urdu-head);
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--green-dark);
-      margin-bottom: 12px;
-      line-height: 1.75;
-    }
-
-    .cart-items-list {
-      list-style: none;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .cart-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 0;
-      font-family: var(--font-urdu-body);
-      font-size: 0.96rem;
-    }
-
-    .empty-cart {
-      font-family: var(--font-urdu-body);
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      padding: 8px 0;
-    }
-
-    .total-box {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-urdu-body);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--green-dark);
-      margin-bottom: 14px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-family: var(--font-urdu-body);
-      font-size: 0.94rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: var(--green-dark);
-    }
-
-    .form-group input,
-    .form-group textarea {
+    .field { margin-top: 11px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 800; margin-bottom: 4px; color: var(--jamni-dark); line-height: 1.5; }
+    .field input {
       width: 100%;
       padding: 9px 12px;
-      border: 1px solid #b9cbb6;
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-family: var(--font-urdu-body);
-      font-size: 0.95rem;
-      background: #fbfdfb;
-      color: var(--text-main);
+      font-size: 0.9rem;
+      color: var(--jamni-dark);
+      font-family: inherit;
     }
 
-    .action-row {
+    .loc-status { font-size: 0.8rem; color: var(--muted); margin-top: 5px; word-break: break-all; line-height: 1.6; }
+
+    .summary-box {
+      background: #fefce8;
+      border: 1.5px solid #eab308;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 14px;
+    }
+
+    .total-line {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--jamni-dark);
+      line-height: 1.5;
     }
 
-    .btn-loc {
-      background: var(--surface-soft);
-      color: var(--green-dark);
-      border: 1.5px solid var(--green-main);
-      padding: 8px 16px;
-      border-radius: 12px;
-      font-family: var(--font-urdu-body);
-      font-size: 0.95rem;
-      font-weight: 700;
-      line-height: 1.7;
-      cursor: pointer;
-    }
-
-    .btn-wa {
-      background: #128c7e;
-      color: #ffffff;
-      border: none;
-      padding: 9px 20px;
-      border-radius: 12px;
-      font-family: var(--font-urdu-head);
-      font-size: 1.08rem;
-      font-weight: 700;
-      line-height: 1.7;
-      cursor: pointer;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .btn-wa:hover {
-      background: #0d6e63;
-    }
-
-    .status-note {
-      margin-top: 10px;
-      font-family: var(--font-urdu-body);
-      font-size: 0.92rem;
-      color: var(--green-main);
-      font-weight: 700;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px 14px;
-      font-family: var(--font-urdu-body);
-      color: var(--text-muted);
-      font-size: 0.92rem;
+    .qr-box { text-align: center; padding: 14px 6px; }
+    .qr-box img {
+      width: 220px;
+      height: 220px;
+      border: 4px solid var(--jamni);
+      border-radius: 14px;
+      padding: 8px;
+      background: #fff;
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <span class="brand-tag">رسوئی • چوک اعظم</span>
-      <h1 class="brand-title">رسوئی — تازہ اور معیاری کھانے</h1>
-      <p class="hero-subtitle">لے روڈ، چوک اعظم • خوش ذائقہ مصالحوں اور بہترین معیار کے ساتھ</p>
-      <div class="hero-pills">
-        <span class="pill">بغیر کسی اضافی سروس چارج کے</span>
-        <span class="pill">فوری واٹس ایپ آرڈر</span>
-        <span class="pill">لائیو لوکیشن سپورٹ</span>
-      </div>
+
+<header>
+  <div class="brand-badge">🍽️ مستند ذائقہ • تازہ تیاری</div>
+
+  <div class="top-banner-wrap">
+    <img class="top-banner-img" src="rasoi-header.jpg" alt="رسوئی Restaurant & cafe" />
+  </div>
+
+  <div class="sub">RASOI Restaurant &amp; Cafe • ڈیجیٹل مینو اور فوری آن لائن آرڈر</div>
+
+  <div class="location-strip">
+    <span>📍 پتہ:</span>
+    <span class="ltr-num">Layyah Road, Chowk Azam</span>
+  </div>
+
+  <div class="header-actions">
+    <a class="pill-btn pill-wa" href="https://wa.me/923377292931" target="_blank" rel="noopener">
+      <span>💬 واٹس ایپ رابطہ:</span>
+      <span class="ltr-num">0337-7292931</span>
+    </a>
+    <button type="button" class="pill-btn pill-qr" onclick="openQrModal()">📲 مینو QR کوڈ</button>
+  </div>
+</header>
+
+<div class="sticky-nav">
+  <div class="controls">
+    <div class="search-wrap">
+      <span>🔍</span>
+      <input id="searchInput" class="search-box" type="text" placeholder="اپنی پسندیدہ ڈش تلاش کریں (کڑاہی، بریانی، سجی، نان، چائے)..." />
     </div>
-  </header>
+    <button type="button" class="btn btn-accent" onclick="openCart()">🛒 کارٹ (<span id="topCount">0</span>)</button>
+  </div>
+  <div class="cat-bar-wrap">
+    <button type="button" class="cat-nav-btn" onclick="slideCats('prev')" title="پچھلی کیٹیگریز">✨ پچھلی</button>
+    <div class="cats" id="catBar"></div>
+    <button type="button" class="cat-nav-btn" onclick="slideCats('next')" title="مزید کیٹیگریز">مزید ✨</button>
+  </div>
+</div>
 
-  <main class="container">
-    <section class="category-section" aria-label="کیٹیگری بٹن">
-      <h2 class="section-heading">کیٹیگری منتخب کریں</h2>
-      <div class="category-buttons" id="categoryButtons">
-        <button type="button" class="cat-btn active" data-category="all">سب مینو</button>
-        <button type="button" class="cat-btn" data-category="chicken">چکن لور</button>
-        <button type="button" class="cat-btn" data-category="rice">رائس لور</button>
-        <button type="button" class="cat-btn" data-category="tandoori">تندوری و نان</button>
-        <button type="button" class="cat-btn" data-category="bbq">بی بی کیو و کڑاہی</button>
-        <button type="button" class="cat-btn" data-category="drinks">مشروبات و رائتہ</button>
-      </div>
-    </section>
+<main class="container" id="menuContainer"></main>
 
-    <section class="menu-grid" id="menuGrid" aria-label="مینو آئٹمز"></section>
+<div class="cart-bar">
+  <div class="cart-info">
+    <span>🛍️</span>
+    <div><strong id="barItems">0 آئٹمز</strong> • کل بل: <strong id="barTotal">Rs. 0</strong></div>
+  </div>
+  <button type="button" class="btn btn-accent" onclick="openCart()">آرڈر مکمل کریں ←</button>
+</div>
 
-    <section class="order-panel" id="orderSection">
-      <h2>آپ کا آرڈر</h2>
-      <ul class="cart-items-list" id="cartList">
-        <li class="empty-cart">ابھی کوئی آئٹم منتخب نہیں کی گئی۔ اوپر سے کسی بھی آئٹم پر کلک کریں۔</li>
-      </ul>
-      <div class="total-box">
-        <span>کل رقم (سروس چارج: Rs. 0):</span>
-        <span id="totalAmount">Rs. 0</span>
-      </div>
+<div class="modal-backdrop" id="cartModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>🛒 آپ کا آرڈر</h2>
+      <button type="button" class="btn" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItemsList"></div>
+    <div class="field">
+      <label>👤 آپ کا نام</label>
+      <input id="custName" type="text" placeholder="اپنا نام لکھیں" />
+    </div>
+    <div class="field">
+      <label>📱 فون نمبر</label>
+      <input id="custPhone" type="tel" placeholder="03XX-XXXXXXX" />
+    </div>
+    <div class="field">
+      <label>🏠 مکمل پتہ اور ڈیلیوری لوکیشن</label>
+      <input id="custAddress" type="text" placeholder="گلی، محلہ، مکان نمبر یا قریبی نشانی لکھیں" />
+      <button type="button" class="btn btn-loc" onclick="fetchLocation()">📍 موجودہ GPS لوکیشن شامل کریں</button>
+      <div id="locStatus" class="loc-status">لوکیشن ابھی شامل نہیں کی گئی (آپ پتے کے ساتھ لوکیشن لنک بھی بھیج سکتے ہیں)۔</div>
+    </div>
+    <div class="summary-box">
+      <div class="total-line"><span>ٹوٹل بل:</span><span id="grandTotalText">Rs. 0</span></div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-success" style="flex:1; justify-content:center;" onclick="sendWhatsAppOrder()">💬 واٹس ایپ پر آرڈر بھیجیں</button>
+      <button type="button" class="btn" style="background:#fee2e2; color:#991b1b;" onclick="clearCart()">🗑️ خالی کریں</button>
+    </div>
+  </div>
+</div>
 
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="customerName">آپ کا نام</label>
-          <input type="text" id="customerName" placeholder="مثلاً: صدیق احمد" />
-        </div>
-        <div class="form-group">
-          <label for="customerPhone">رابطہ نمبر</label>
-          <input type="tel" id="customerPhone" placeholder="03XX-XXXXXXX" />
-        </div>
-        <div class="form-group">
-          <label for="customerAddress">مکمل پتہ (چوک اعظم / لے روڈ)</label>
-          <input type="text" id="customerAddress" placeholder="گلی، محلہ یا قریبی نشانی لکھیں" />
-        </div>
-      </div>
+<div class="modal-backdrop" id="qrModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>📲 رسوئی مینو QR کوڈ</h2>
+      <button type="button" class="btn" onclick="closeQrModal()">✕</button>
+    </div>
+    <div class="qr-box">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fmwumair17-hub.github.io%2Frasoi%2F" alt="Rasoi Menu QR Code" />
+      <p style="margin-top:12px; font-weight:800; color:var(--jamni-dark);">کیمرے سے سکین کریں — سیدھا مینو کھلے گا (بغیر کسی اشتہار کے)</p>
+      <p style="font-size:0.84rem; color:var(--muted); margin-top:4px; direction:ltr;">https://mwumair17-hub.github.io/rasoi/</p>
+    </div>
+  </div>
+</div>
 
-      <div class="form-group" style="margin-bottom: 14px;">
-        <label for="orderNotes">خاص ہدایات (مصالحوں یا تیاری کے حوالے سے)</label>
-        <textarea id="orderNotes" rows="2" placeholder="مثلاً: ہلکی مرچ، اچھا پکا ہوا گوشت"></textarea>
-      </div>
+<script>
+const WA_NUMBER = "923377292931";
 
-      <div class="action-row">
-        <button type="button" class="btn-loc" id="shareLocBtn">موجودہ لوکیشن شامل کریں</button>
-        <button type="button" class="btn-wa" id="whatsappOrderBtn">واٹس ایپ پر آرڈر بھیجیں</button>
-      </div>
-      <p class="status-note" id="locationStatus"></p>
-    </section>
-  </main>
+const MENU_DATA = [
+  {
+    category: "اسپیشل پلیٹرز",
+    icon: "🍱",
+    items: [
+      { name: "SP رسوئی سمال کچن پلیٹر", desc: "چکن ہری مرچ، دال ہانڈی، ہاف ویجی ٹیبل رائس، 3 پر ہیڈ، 3 کھیر، 100 گرام کھویا برفی، 1 لیٹر کوک", img: "small-platter.png", prices: [{ label: "پلیٹر", price: 1999 }] },
+      { name: "SP رسوئی پلیٹر", desc: "1/2 کلو SP رسوئی چکن کڑاہی، ہاف SP رسوئی بیف پلاؤ، (4P) تکہ بوٹی، (4P) ملائی بوٹی، (4P) گرین بوٹی، 3 ریشمی کباب، 1 لیگ پیس، 4 پر ہیڈ، 4 گرم گلاب جامن، 1.5 لیٹر کوک", prices: [{ label: "پلیٹر", price: 2799 }] },
+      { name: "اسپیشل رسوئی کباب پلیٹر", desc: "2 بیف کباب، 2 ریشمی کباب، 2 ترکش کباب، 2 کباب مصالحہ، ہاف پلین رائس، 1 تندوری پراٹھا", prices: [{ label: "پلیٹر", price: 1999 }] },
+      { name: "SP رسوئی مکس باربی کیو پلیٹر", desc: "(8P) تکہ بوٹی، (8P) ملائی بوٹی، (4P) گرین بوٹی، (4P) افغانی بوٹی، 1 لیگ پیس، 3 ریشمی کباب، ہاف ویجی ٹیبل رائس، 2 نان", prices: [{ label: "پلیٹر", price: 1999 }] },
+      { name: "SP رسوئی مکس باربی کیو فیملی پلیٹر", desc: "چکن کڑاہی، 3 قلمی تکہ، (8P) تکہ بوٹی، (8P) ملائی بوٹی، (8P) اچاری بوٹی، (4P) گرین بوٹی، (4P) افغانی بوٹی، 1 لیگ پیس، 3 ریشمی کباب، (2P) گولہ کباب، ہاف بیف پلاؤ، 4 نان، 1.5 لیٹر کوک", prices: [{ label: "پلیٹر", price: 3999 }] }
+    ]
+  },
+  {
+    category: "سجی، کُنّہ اور اسپیشل",
+    icon: "👑",
+    items: [
+      { name: "اسپیشل مٹن کھڈا سجی", desc: "Per KG", prices: [{ label: "Per KG", price: 3600 }] },
+      { name: "اسپیشل چکن سجی", desc: "Full Charga", prices: [{ label: "Full Charga", price: 1800 }] },
+      { name: "دیسی مرغ بٹ کڑاہی", desc: "Per KG", prices: [{ label: "Per KG", price: 3200 }] },
+      { name: "اسپیشل بٹیر کڑاہی", desc: "8 PC", prices: [{ label: "8 PC", price: 2000 }] },
+      { name: "SP رسوئی مٹن کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 2000 }, { label: "فل", price: 3800 }] },
+      { name: "مٹن سلیمانی کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 2000 }, { label: "فل", price: 3800 }] },
+      { name: "مٹن کُنّہ روش", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1500 }] },
+      { name: "SP رسوئی بیف کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1300 }, { label: "فل", price: 2400 }] },
+      { name: "بیف سلیمانی کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1300 }, { label: "فل", price: 2400 }] },
+      { name: "SP رسوئی چکن کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1100 }, { label: "فل", price: 2000 }] },
+      { name: "چکن سلیمانی کُنّہ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "ہاف", price: 1100 }, { label: "فل", price: 2000 }] },
+      { name: "مٹن بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1800 }] },
+      { name: "بیف بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1200 }] },
+      { name: "چکن بریانی کُنّہ / افغانی پلاؤ", desc: "آرڈر ٹائم 1 گھنٹہ 15 منٹ", prices: [{ label: "فل", price: 1000 }] },
+      { name: "مٹن دم پخت", desc: "آرڈر ٹائم 3 گھنٹے", prices: [{ label: "فل", price: 4200 }] },
+      { name: "چکن دم پخت", desc: "", prices: [{ label: "فل", price: 2200 }] }
+    ]
+  },
+  {
+    category: "باربی کیو Lover",
+    icon: "🔥",
+    items: [
+      { name: "تکہ بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1000 }] },
+      { name: "قلمی تکہ (4P)", desc: "", prices: [{ label: "4P", price: 800 }] },
+      { name: "ملائی بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1200 }] },
+      { name: "افغانی بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1100 }] },
+      { name: "چکن اچاری بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1000 }] },
+      { name: "کستوری بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1600 }] },
+      { name: "گرین بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1100 }] },
+      { name: "ترکش بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1400 }] },
+      { name: "چشتو بوٹی (24P)", desc: "", prices: [{ label: "24P", price: 1600 }] },
+      { name: "چکن نمکین تکہ بوٹی (فی کلو)", desc: "", prices: [{ label: "فی کلو", price: 1600 }] },
+      { name: "لیگ پیس", desc: "", prices: [{ label: "سنگل", price: 350 }] },
+      { name: "چیسٹ پیس", desc: "", prices: [{ label: "سنگل", price: 400 }] },
+      { name: "چکن ملائی لیگ پیس", desc: "", prices: [{ label: "سنگل", price: 400 }] },
+      { name: "چکن ملائی چیسٹ پیس", desc: "", prices: [{ label: "سنگل", price: 450 }] },
+      { name: "چکن کباب (6P)", desc: "", prices: [{ label: "6P", price: 900 }] },
+      { name: "ریشمی کباب (6P)", desc: "", prices: [{ label: "6P", price: 1000 }] },
+      { name: "ترکش کباب (6P)", desc: "", prices: [{ label: "6P", price: 1600 }] },
+      { name: "گولہ کباب (4P)", desc: "", prices: [{ label: "4P", price: 650 }] },
+      { name: "بیف کباب", desc: "", prices: [{ label: "فل", price: 1200 }] },
+      { name: "گرل فش", desc: "", prices: [{ label: "فل", price: 1600 }] },
+      { name: "افغانی گرل فش", desc: "", img: "afghani grill fish.jpg", prices: [{ label: "فل", price: 1700 }] }
+    ]
+  },
+  {
+    category: "مٹن Lover",
+    icon: "🍖",
+    items: [
+      { name: "SP رسوئی مٹن کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
+      { name: "مٹن پشاوری", desc: "", prices: [{ label: "ہاف", price: 1800 }, { label: "فل", price: 3500 }] },
+      { name: "مٹن مکھنی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
+      { name: "مٹن کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1750 }, { label: "فل", price: 3400 }] },
+      { name: "مٹن بلیک پیپر کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
+      { name: "مٹن نمکین کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
+      { name: "مٹن وائٹ کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
+      { name: "مٹن سلیمانی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
+      { name: "مٹن شنواری", desc: "", prices: [{ label: "ہاف", price: 1850 }, { label: "فل", price: 3600 }] },
+      { name: "مٹن اچاری کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1800 }, { label: "فل", price: 3500 }] },
+      { name: "مٹن افغانی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1800 }, { label: "فل", price: 3500 }] },
+      { name: "مٹن قورمہ", desc: "", prices: [{ label: "فل", price: 1000 }] }
+    ]
+  },
+  {
+    category: "بیف Lover",
+    icon: "🥩",
+    items: [
+      { name: "SP رسوئی بیف بون لیس", desc: "", prices: [{ label: "ہاف", price: 1250 }, { label: "فل", price: 2400 }] },
+      { name: "SP رسوئی بیف کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
+      { name: "بیف مکھنی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
+      { name: "بیف افغانی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
+      { name: "بیف کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1800 }] },
+      { name: "بیف بلیک پیپر کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
+      { name: "بیف نمکین کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
+      { name: "بیف وائٹ کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1050 }, { label: "فل", price: 2000 }] },
+      { name: "بیف شنواری", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1800 }] },
+      { name: "بیف اچاری کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1800 }] },
+      { name: "SP رسوئی بیف ہانڈی", desc: "", prices: [{ label: "ہاف", price: 1250 }, { label: "فل", price: 2400 }] },
+      { name: "بیف افغانی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1800 }] },
+      { name: "بیف قورمہ", desc: "", prices: [{ label: "فل", price: 500 }] }
+    ]
+  },
+  {
+    category: "چکن Lover",
+    icon: "🍗",
+    items: [
+      { name: "SP رسوئی چکن کڑاہی", desc: "", prices: [{ label: "ہاف", price: 900 }, { label: "فل", price: 1700 }] },
+      { name: "چکن مکھنی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 900 }, { label: "فل", price: 1700 }] },
+      { name: "گریوی کباب", desc: "", prices: [{ label: "فل", price: 1200 }] },
+      { name: "چکن ہریالی کڑاہی", desc: "", prices: [{ label: "فل", price: 1300 }] },
+      { name: "چکن تکہ کڑاہی", desc: "", prices: [{ label: "فل", price: 1350 }] },
+      { name: "چکن افغانی کڑاہی", desc: "", prices: [{ label: "ہاف", price: 900 }, { label: "فل", price: 1700 }] },
+      { name: "چکن کڑاہی", desc: "", prices: [{ label: "ہاف", price: 850 }, { label: "فل", price: 1500 }] },
+      { name: "چکن بلیک پیپر کڑاہی", desc: "", prices: [{ label: "ہاف", price: 900 }, { label: "فل", price: 1700 }] },
+      { name: "چکن نمکین کڑاہی", desc: "", prices: [{ label: "ہاف", price: 900 }, { label: "فل", price: 1700 }] },
+      { name: "چکن اچاری کڑاہی", desc: "", prices: [{ label: "ہاف", price: 850 }, { label: "فل", price: 1600 }] },
+      { name: "چکن وائٹ کڑاہی", desc: "", prices: [{ label: "ہاف", price: 900 }, { label: "فل", price: 1700 }] }
+    ]
+  },
+  {
+    category: "ہانڈی Lover",
+    icon: "🍲",
+    items: [
+      { name: "SP رسوئی ہانڈی", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1900 }] },
+      { name: "چکن مکھنی ہانڈی", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1900 }] },
+      { name: "مغلائی ہانڈی", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1900 }] },
+      { name: "چکن ہانڈی", desc: "", prices: [{ label: "ہاف", price: 950 }, { label: "فل", price: 1800 }] },
+      { name: "چکن اچاری ہانڈی", desc: "", prices: [{ label: "ہاف", price: 950 }, { label: "فل", price: 1850 }] },
+      { name: "چکن وائٹ ہانڈی", desc: "", prices: [{ label: "ہاف", price: 1000 }, { label: "فل", price: 1900 }] },
+      { name: "مدراسی ہانڈی", desc: "", prices: [{ label: "ہاف", price: 950 }, { label: "فل", price: 1850 }] },
+      { name: "چکن جل فریزی", desc: "", prices: [{ label: "فل", price: 1000 }] },
+      { name: "چکن جنجر", desc: "", prices: [{ label: "فل", price: 900 }] },
+      { name: "چکن ہری مرچ", desc: "", prices: [{ label: "فل", price: 1100 }] },
+      { name: "چکن قورمہ", desc: "", prices: [{ label: "فل", price: 300 }] },
+      { name: "چکن قیمہ", desc: "", prices: [{ label: "فل", price: 950 }] }
+    ]
+  },
+  {
+    category: "چائنیز Lover",
+    icon: "🥡",
+    items: [
+      { name: "چکن منچورین", desc: "", prices: [{ label: "فل", price: 700 }] },
+      { name: "چکن شاسلک ود رائس", desc: "", prices: [{ label: "فل", price: 1000 }] },
+      { name: "چکن گارلک", desc: "", prices: [{ label: "فل", price: 800 }] },
+      { name: "چکن چومین", desc: "", prices: [{ label: "فل", price: 1200 }] },
+      { name: "چکن ڈھاکہ", desc: "", prices: [{ label: "فل", price: 1400 }] }
+    ]
+  },
+  {
+    category: "رائس Lover",
+    icon: "🍚",
+    items: [
+      { name: "کابلی پلاؤ", desc: "", prices: [{ label: "ہاف", price: 550 }, { label: "فل", price: 1000 }] },
+      { name: "SP رسوئی بیف پلاؤ", desc: "", prices: [{ label: "ہاف", price: 550 }, { label: "فل", price: 1000 }] },
+      { name: "SP چکن فرائیڈ رائس", desc: "", prices: [{ label: "ہاف", price: 550 }, { label: "فل", price: 1000 }] },
+      { name: "مٹن افغانی پلاؤ", desc: "", prices: [{ label: "ہاف", price: 650 }, { label: "فل", price: 1200 }] },
+      { name: "چکن مصالحہ رائس", desc: "", prices: [{ label: "ہاف", price: 500 }, { label: "فل", price: 900 }] },
+      { name: "پلین رائس", desc: "", prices: [{ label: "ہاف", price: 350 }, { label: "فل", price: 600 }] },
+      { name: "ویجی ٹیبل رائس", desc: "", prices: [{ label: "ہاف", price: 400 }, { label: "فل", price: 700 }] },
+      { name: "چکن بریانی", desc: "", prices: [{ label: "ہاف", price: 500 }, { label: "فل", price: 900 }] },
+      { name: "مٹن بریانی", desc: "", prices: [{ label: "ہاف", price: 650 }, { label: "فل", price: 1200 }] }
+    ]
+  },
+  {
+    category: "شاہی دال Lover",
+    icon: "🥘",
+    items: [
+      { name: "SP رسوئی شاہی دال", desc: "", prices: [{ label: "فل", price: 600 }] },
+      { name: "SP رسوئی دال ہانڈی", desc: "", prices: [{ label: "فل", price: 450 }] },
+      { name: "SP رسوئی نرگسی دال", desc: "", prices: [{ label: "فل", price: 400 }] },
+      { name: "مکھنی ہانڈی", desc: "", prices: [{ label: "فل", price: 450 }] },
+      { name: "SP رسوئی وائٹ دال", desc: "", prices: [{ label: "فل", price: 300 }] },
+      { name: "SP رسوئی دال ماش", desc: "", prices: [{ label: "فل", price: 250 }] }
+    ]
+  },
+  {
+    category: "سوپ Lover",
+    icon: "🥣",
+    items: [
+      { name: "SP رسوئی سوپ", desc: "", prices: [{ label: "ہاف", price: 400 }, { label: "فل", price: 800 }] },
+      { name: "ہاٹ & سار سوپ", desc: "", prices: [{ label: "ہاف", price: 400 }, { label: "فل", price: 800 }] },
+      { name: "چکن کارن سوپ", desc: "", prices: [{ label: "ہاف", price: 300 }, { label: "فل", price: 700 }] },
+      { name: "ویجی ٹیبل سوپ", desc: "", prices: [{ label: "ہاف", price: 300 }, { label: "فل", price: 500 }] }
+    ]
+  },
+  {
+    category: "تندوری نان Lover",
+    icon: "🫓",
+    items: [
+      { name: "SP رسوئی نٹس نان", desc: "", prices: [{ label: "سنگل", price: 350 }] },
+      { name: "عریبک سویٹس نان", desc: "", prices: [{ label: "سنگل", price: 290 }] },
+      { name: "چیز نان", desc: "", prices: [{ label: "سنگل", price: 280 }] },
+      { name: "چکن چیز نان", desc: "", prices: [{ label: "سنگل", price: 330 }] },
+      { name: "گارلک نان", desc: "", prices: [{ label: "سنگل", price: 120 }] },
+      { name: "روغنی نان", desc: "", prices: [{ label: "سنگل", price: 70 }] },
+      { name: "سادہ نان", desc: "", prices: [{ label: "سنگل", price: 50 }] },
+      { name: "افغانی نان", desc: "", prices: [{ label: "سنگل", price: 200 }] },
+      { name: "کلونجی نان", desc: "", prices: [{ label: "سنگل", price: 90 }] },
+      { name: "اچاری نان", desc: "", prices: [{ label: "سنگل", price: 150 }] },
+      { name: "خمیری روٹی", desc: "", prices: [{ label: "سنگل", price: 40 }] },
+      { name: "روٹی", desc: "", prices: [{ label: "سنگل", price: 15 }] }
+    ]
+  },
+  {
+    category: "سلاد Lover",
+    icon: "🥗",
+    items: [
+      { name: "SP رسوئی سلاد", desc: "", prices: [{ label: "فل", price: 800 }] },
+      { name: "رشین سلاد", desc: "", prices: [{ label: "فل", price: 700 }] },
+      { name: "کچومر", desc: "", prices: [{ label: "فل", price: 150 }] },
+      { name: "فریش سلاد", desc: "", prices: [{ label: "فل", price: 80 }] },
+      { name: "پر ہیڈ سلاد", desc: "", prices: [{ label: "پر ہیڈ", price: 150 }] }
+    ]
+  },
+  {
+    category: "اشرف المشروبات",
+    icon: "☕",
+    items: [
+      { name: "SP رسوئی کھوئے والی چائے", desc: "", prices: [{ label: "کپ", price: 120 }] },
+      { name: "کڑک چائے", desc: "", prices: [{ label: "کپ", price: 100 }] },
+      { name: "گُڑ والی چائے", desc: "", prices: [{ label: "کپ", price: 100 }] },
+      { name: "سادہ چائے", desc: "", prices: [{ label: "کپ", price: 100 }] },
+      { name: "چاکلیٹ چائے", desc: "", prices: [{ label: "کپ", price: 150 }] },
+      { name: "کشمیری چائے", desc: "", prices: [{ label: "کپ", price: 200 }] },
+      { name: "سادہ چائے مگ", desc: "", prices: [{ label: "مگ", price: 250 }] },
+      { name: "ملک کافی", desc: "", prices: [{ label: "کپ", price: 250 }] },
+      { name: "چاکلیٹ کافی", desc: "", prices: [{ label: "کپ", price: 300 }] },
+      { name: "گرین ٹی", desc: "", prices: [{ label: "کپ", price: 60 }] }
+    ]
+  },
+  {
+    category: "سویٹس Lover",
+    icon: "🍮",
+    items: [
+      { name: "گلاب جامن (سنگل)", desc: "", prices: [{ label: "سنگل", price: 50 }] },
+      { name: "SP رسوئی دال حلوہ (250 گرام)", desc: "", prices: [{ label: "250 گرام", price: 200 }] },
+      { name: "SP رسوئی کھوئے والی برفی (200 گرام)", desc: "", prices: [{ label: "200 گرام", price: 250 }] },
+      { name: "رس ملائی", desc: "", prices: [{ label: "فل", price: 200 }] }
+    ]
+  }
+];
 
-  <footer>
-    رسوئی ریسٹورنٹ، لے روڈ، چوک اعظم • تازہ مصالحوں سے تیار کردہ کھانے
-  </footer>
+let selectedCategory = "All";
+let cart = [];
+let customerLocationUrl = "";
 
-  <script>
-    const WHATSAPP_NUMBER = "923000000000";
+function slideCats(dir) {
+  const bar = document.getElementById("catBar");
+  if (!bar) return;
+  const step = 280;
+  const delta = dir === "next" ? -step : step;
+  bar.scrollBy({ left: delta, behavior: "smooth" });
+}
 
-    const MENU_ITEMS = [
-      {
-        id: "chk-karahi",
-        name: "چکن کڑاہی (فل)",
-        category: "chicken",
-        categoryLabel: "چکن لور",
-        price: 1850,
-        desc: "تازہ چکن، ٹماٹر اور روایتی مصالحوں کے ساتھ بھنی ہوئی کڑاہی",
-        img: "chicken-karahi.jpg"
-      },
-      {
-        id: "chk-handi",
-        name: "چکن مکھنی ہانڈی",
-        category: "chicken",
-        categoryLabel: "چکن لور",
-        price: 1950,
-        desc: "مکھن، کریم اور خوشبودار مصالحوں سے تیار نرم و لذیذ ہانڈی",
-        img: "chicken-handi.jpg"
-      },
-      {
-        id: "chk-boneless",
-        name: "چکن جلفریزی",
-        category: "chicken",
-        categoryLabel: "چکن لور",
-        price: 1450,
-        desc: "تازہ سبزیوں اور خاص مصالحوں کے ساتھ چٹخارے دار چکن",
-        img: "chicken-jalfrezi.jpg"
-      },
-      {
-        id: "rice-biryani",
-        name: "سپیشل چکن بریانی",
-        category: "rice",
-        categoryLabel: "رائس لور",
-        price: 650,
-        desc: "لمبے باسمتی چاول اور مصالحوں سے بھری خوشبودار بریانی",
-        img: "chicken-biryani.jpg"
-      },
-      {
-        id: "rice-pulao",
-        name: "چکن یخنی پلاؤ",
-        category: "rice",
-        categoryLabel: "رائس لور",
-        price: 550,
-        desc: "قدرتی یخنی اور ہلکے مصالحوں سے پکا ہوا ذائقہ دار پلاؤ",
-        img: "chicken-pulao.jpg"
-      },
-      {
-        id: "rice-fried",
-        name: "چکن ایگ فرائیڈ رائس",
-        category: "rice",
-        categoryLabel: "رائس لور",
-        price: 700,
-        desc: "انڈے، سبزیوں اور چکن کے ٹکڑوں کے ساتھ فرائیڈ رائس",
-        img: "fried-rice.jpg"
-      },
-      {
-        id: "tan-sada",
-        name: "تندوری روٹی",
-        category: "tandoori",
-        categoryLabel: "تندوری و نان",
-        price: 35,
-        desc: "گرم تندور کی تازہ اور نرم روٹی",
-        img: "tandoori-roti.jpg"
-      },
-      {
-        id: "tan-roghni",
-        name: "روغنی نان",
-        category: "tandoori",
-        categoryLabel: "تندوری و نان",
-        price: 90,
-        desc: "تل اور گھی سے سجا ہوا نرم روغنی نان",
-        img: "roghni-naan.jpg"
-      },
-      {
-        id: "tan-garlic",
-        name: "گارلک نان",
-        category: "tandoori",
-        categoryLabel: "تندوری و نان",
-        price: 110,
-        desc: "لہسن اور ہرے دھنیے کے ساتھ خاص تندوری نان",
-        img: "garlic-naan.jpg"
-      },
-      {
-        id: "bbq-tikka",
-        name: "چکن تکا بوٹی (پلیٹ)",
-        category: "bbq",
-        categoryLabel: "بی بی کیو و کڑاہی",
-        price: 780,
-        desc: "کوئلوں پر سینکی گئی مصالحے دار تکا بوٹی",
-        img: "chicken-tikka.jpg"
-      },
-      {
-        id: "bbq-seekh",
-        name: "بیف سیخ کباب (4 عدد)",
-        category: "bbq",
-        categoryLabel: "بی بی کیو و کڑاہی",
-        price: 820,
-        desc: "تازہ مصالحوں سے گوندھے ہوئے رس دار سیخ کباب",
-        img: "seekh-kabab.jpg"
-      },
-      {
-        id: "bbq-malai",
-        name: "چکن ملائی بوٹی",
-        category: "bbq",
-        categoryLabel: "بی بی کیو و کڑاہی",
-        price: 890,
-        desc: "کریم اور سفید مرچ کے مصالحے میں نرم ملائی بوٹی",
-        img: "malai-boti.jpg"
-      },
-      {
-        id: "drk-raita",
-        name: "پودینہ رائتہ / سلاد",
-        category: "drinks",
-        categoryLabel: "مشروبات و رائتہ",
-        price: 120,
-        desc: "تازہ دہی، پودینے اور سلاد کا ٹھنڈا ساتھ",
-        img: "raita-salad.jpg"
-      },
-      {
-        id: "drk-mint",
-        name: "فریش منٹ مارگریٹا",
-        category: "drinks",
-        categoryLabel: "مشروبات و رائتہ",
-        price: 220,
-        desc: "تازہ پودینے اور لیموں کا ٹھنڈا مشروب",
-        img: "mint-drink.jpg"
-      },
-      {
-        id: "drk-cold",
-        name: "کولڈ ڈرنک (1.5 لیٹر)",
-        category: "drinks",
-        categoryLabel: "مشروبات و رائتہ",
-        price: 260,
-        desc: "ٹھنڈی مشروب کی بڑی بوتل فیملی کھانوں کے لیے",
-        img: "cold-drink.jpg"
-      }
-    ];
+function renderCategories() {
+  const bar = document.getElementById("catBar");
+  if (!bar) return;
+  bar.innerHTML = "";
 
-    let activeCategory = "all";
-    const cart = {};
-    let locationLink = "";
+  const allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "cat-btn" + (selectedCategory === "All" ? " active" : "");
+  allBtn.textContent = "✨ تمام مینو";
+  allBtn.onclick = function() {
+    selectedCategory = "All";
+    renderCategories();
+    renderMenu();
+  };
+  bar.appendChild(allBtn);
 
-    const menuGrid = document.getElementById("menuGrid");
-    const cartList = document.getElementById("cartList");
-    const totalAmountEl = document.getElementById("totalAmount");
-    const locationStatus = document.getElementById("locationStatus");
-
-    function fallbackSvg(label) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240"><rect width="400" height="240" fill="#e6f0e4"/><text x="200" y="115" text-anchor="middle" fill="#14452f" font-size="24" font-family="sans-serif">RASOI MENU</text><text x="200" y="148" text-anchor="middle" fill="#2e8b57" font-size="16" font-family="sans-serif">${label}</text></svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    function renderMenu() {
-      const filtered = activeCategory === "all"
-        ? MENU_ITEMS
-        : MENU_ITEMS.filter(item => item.category === activeCategory);
-
-      menuGrid.innerHTML = filtered.map(item => {
-        const qty = cart[item.id] || 0;
-        const safeFallback = fallbackSvg(item.name);
-        return `
-          <article class="menu-card">
-            <div class="card-img-wrap">
-              <img src="${item.img}" alt="${item.name}" onerror="this.onerror=null;this.src='${safeFallback}';" />
-              <span class="cat-tag">${item.categoryLabel}</span>
-            </div>
-            <div class="card-body">
-              <div>
-                <h3 class="item-title">${item.name}</h3>
-                <p class="item-desc">${item.desc}</p>
-              </div>
-              <div class="card-footer">
-                <span class="item-price">Rs. ${item.price.toLocaleString()}</span>
-                <div class="qty-controls">
-                  ${qty > 0 ? `
-                    <button type="button" class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
-                    <span class="qty-val">${qty}</span>
-                    <button type="button" class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
-                  ` : `
-                    <button type="button" class="qty-btn add-main" onclick="updateQty('${item.id}', 1)">شامل کریں</button>
-                  `}
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    window.updateQty = function(id, delta) {
-      const next = (cart[id] || 0) + delta;
-      if (next <= 0) {
-        delete cart[id];
-      } else {
-        cart[id] = next;
-      }
+  MENU_DATA.forEach(function(group) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cat-btn" + (selectedCategory === group.category ? " active" : "");
+    btn.textContent = group.icon + " " + group.category;
+    btn.onclick = function() {
+      selectedCategory = group.category;
+      renderCategories();
       renderMenu();
-      renderCart();
     };
+    bar.appendChild(btn);
+  });
+}
 
-    function renderCart() {
-      const entries = Object.entries(cart);
-      if (entries.length === 0) {
-        cartList.innerHTML = `<li class="empty-cart">ابھی کوئی آئٹم منتخب نہیں کی گئی۔ اوپر سے کسی بھی آئٹم پر کلک کریں۔</li>`;
-        totalAmountEl.textContent = "Rs. 0";
-        return;
-      }
+function renderMenu() {
+  const input = document.getElementById("searchInput");
+  const container = document.getElementById("menuContainer");
+  if (!container) return;
+  const q = input ? input.value.trim().toLowerCase() : "";
+  container.innerHTML = "";
+  let matchedAny = false;
 
-      let total = 0;
-      cartList.innerHTML = entries.map(([id, qty]) => {
-        const item = MENU_ITEMS.find(m => m.id === id);
-        if (!item) return "";
-        const lineTotal = item.price * qty;
-        total += lineTotal;
-        return `
-          <li class="cart-row">
-            <span>${item.name} × ${qty}</span>
-            <strong>Rs. ${lineTotal.toLocaleString()}</strong>
-          </li>
-        `;
-      }).join("");
-
-      totalAmountEl.textContent = "Rs. " + total.toLocaleString();
-    }
-
-    document.getElementById("categoryButtons").addEventListener("click", (e) => {
-      const btn = e.target.closest(".cat-btn");
-      if (!btn) return;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCategory = btn.dataset.category;
-      renderMenu();
+  MENU_DATA.forEach(function(group) {
+    if (selectedCategory !== "All" && selectedCategory !== group.category) return;
+    const filtered = group.items.filter(function(it) {
+      return !q ||
+        it.name.toLowerCase().includes(q) ||
+        (it.desc && it.desc.toLowerCase().includes(q)) ||
+        group.category.toLowerCase().includes(q);
     });
+    if (!filtered.length) return;
+    matchedAny = true;
 
-    document.getElementById("shareLocBtn").addEventListener("click", () => {
-      if (!navigator.geolocation) {
-        locationStatus.textContent = "اس براؤزر میں لوکیشن کی سہولت دستیاب نہیں، براہ کرم پتہ نیچے لکھ دیں۔";
-        return;
+    const secHead = document.createElement("div");
+    secHead.className = "section-header";
+
+    const secTitle = document.createElement("div");
+    secTitle.className = "section-title";
+    secTitle.textContent = group.icon + " " + group.category;
+
+    const secCount = document.createElement("span");
+    secCount.className = "section-count";
+    secCount.textContent = filtered.length + " آئٹمز";
+
+    secHead.appendChild(secTitle);
+    secHead.appendChild(secCount);
+    container.appendChild(secHead);
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+
+    filtered.forEach(function(it) {
+      const card = document.createElement("div");
+      card.className = "item-card";
+
+      if (it.img) {
+        const photo = document.createElement("img");
+        photo.className = "dish-photo";
+        photo.src = it.img;
+        photo.alt = it.name;
+        photo.onerror = function() { this.remove(); };
+        card.appendChild(photo);
       }
-      locationStatus.textContent = "لوکیشن حاصل کی جا رہی ہے...";
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude, longitude } = pos.coords;
-          locationLink = `https://maps.google.com/?q=${latitude},${longitude}`;
-          locationStatus.textContent = "لوکیشن شامل کر دی گئی ہے: " + locationLink;
-        },
-        () => {
-          locationStatus.textContent = "لوکیشن کی اجازت نہیں ملی، آپ اپنا پتہ خانے میں لکھ سکتے ہیں۔";
-        }
-      );
-    });
 
-    document.getElementById("whatsappOrderBtn").addEventListener("click", () => {
-      const entries = Object.entries(cart);
-      if (entries.length === 0) {
-        alert("براہ کرم پہلے مینو سے کم از کم ایک آئٹم منتخب کریں۔");
-        return;
+      const top = document.createElement("div");
+      top.className = "item-top";
+
+      const badge = document.createElement("div");
+      badge.className = "dish-badge";
+      badge.textContent = group.icon;
+
+      const info = document.createElement("div");
+      const nameEl = document.createElement("div");
+      nameEl.className = "item-name";
+      nameEl.textContent = it.name;
+      info.appendChild(nameEl);
+
+      if (it.desc) {
+        const descEl = document.createElement("div");
+        descEl.className = "item-desc";
+        descEl.textContent = it.desc;
+        info.appendChild(descEl);
       }
 
-      const name = document.getElementById("customerName").value.trim() || "گاہک";
-      const phone = document.getElementById("customerPhone").value.trim() || "درج نہیں";
-      const address = document.getElementById("customerAddress").value.trim() || "چوک اعظم";
-      const notes = document.getElementById("orderNotes").value.trim();
+      top.appendChild(badge);
+      top.appendChild(info);
+      card.appendChild(top);
 
-      let total = 0;
-      const lines = entries.map(([id, qty]) => {
-        const item = MENU_ITEMS.find(m => m.id === id);
-        const sub = item.price * qty;
-        total += sub;
-        return `• ${item.name} (${qty}x) = Rs. ${sub.toLocaleString()}`;
+      const priceRow = document.createElement("div");
+      priceRow.className = "price-row";
+
+      it.prices.forEach(function(p) {
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "add-btn";
+        addBtn.textContent = "➕ " + p.label + ": Rs. " + p.price;
+        addBtn.onclick = function() {
+          addToCart(it.name, p.label, p.price);
+        };
+        priceRow.appendChild(addBtn);
       });
 
-      let msg = `*رسوئی — نیا آرڈر*
-`;
-      msg += `نام: ${name}
-`;
-      msg += `فون: ${phone}
-`;
-      msg += `پتہ: ${address}
-
-`;
-      msg += `*آرڈر کی تفصیل:*
-${lines.join("
-")}
-
-`;
-      msg += `سروس چارج: Rs. 0
-`;
-      msg += `*کل رقم: Rs. ${total.toLocaleString()}*`;
-      if (notes) msg += `
-ہدایات: ${notes}`;
-      if (locationLink) msg += `
-لوکیشن: ${locationLink}`;
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      card.appendChild(priceRow);
+      grid.appendChild(card);
     });
 
-    renderMenu();
-    renderCart();
-  </script>
+    container.appendChild(grid);
+  });
+
+  if (!matchedAny) {
+    const emptyMsg = document.createElement("p");
+    emptyMsg.style.textAlign = "center";
+    emptyMsg.style.padding = "40px";
+    emptyMsg.style.color = "#4a1259";
+    emptyMsg.textContent = "🔍 کوئی ڈش نہیں ملی، کوئی دوسرا نام لکھ کر تلاش کریں۔";
+    container.appendChild(emptyMsg);
+  }
+}
+
+function addToCart(name, label, price) {
+  const key = name + " (" + label + ")";
+  const found = cart.find(function(x) { return x.key === key; });
+  if (found) found.qty += 1;
+  else cart.push({ key: key, name: name, label: label, price: price, qty: 1 });
+  updateBar();
+}
+
+function changeQty(idx, delta) {
+  if (!cart[idx]) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateBar();
+  renderCartModal();
+}
+
+function clearCart() {
+  cart = [];
+  updateBar();
+  renderCartModal();
+}
+
+function getTotals() {
+  const total = cart.reduce(function(s, x) { return s + x.price * x.qty; }, 0);
+  const count = cart.reduce(function(s, x) { return s + x.qty; }, 0);
+  return { total: total, count: count };
+}
+
+function updateBar() {
+  const t = getTotals();
+  document.getElementById("topCount").textContent = t.count;
+  document.getElementById("barItems").textContent = t.count + " آئٹمز";
+  document.getElementById("barTotal").textContent = "Rs. " + t.total;
+}
+
+function openCart() {
+  renderCartModal();
+  document.getElementById("cartModal").classList.add("open");
+}
+
+function closeCart() {
+  document.getElementById("cartModal").classList.remove("open");
+}
+
+function openQrModal() {
+  document.getElementById("qrModal").classList.add("open");
+}
+
+function closeQrModal() {
+  document.getElementById("qrModal").classList.remove("open");
+}
+
+function fetchLocation() {
+  const statusEl = document.getElementById("locStatus");
+  if (!navigator.geolocation) {
+    statusEl.textContent = "اس براؤزر میں GPS سپورٹ نہیں ہے۔ آپ براہِ راست پتہ نیچے لکھ سکتے ہیں۔";
+    return;
+  }
+  statusEl.textContent = "لوکیشن تلاش کی جا رہی ہے، براہِ کرم اجازت دیں...";
+  navigator.geolocation.getCurrentPosition(
+    function(pos) {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lng = pos.coords.longitude.toFixed(6);
+      customerLocationUrl = "https://maps.google.com/?q=" + lat + "," + lng;
+      statusEl.innerHTML = '✅ لوکیشن شامل ہو گئی: <a href="' + customerLocationUrl + '" target="_blank" rel="noopener">' + customerLocationUrl + "</a>";
+    },
+    function() {
+      statusEl.textContent = "لوکیشن کی اجازت نہیں ملی یا سگنل کم ہے۔ آپ اوپر خانے میں مکمل پتہ لکھ دیں۔";
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
+function renderCartModal() {
+  const list = document.getElementById("cartItemsList");
+  if (!cart.length) {
+    list.innerHTML = '<p style="padding:16px 0; color:#4a1259; text-align:center;">آپ کی کارٹ ابھی خالی ہے۔</p>';
+  } else {
+    list.innerHTML = cart.map(function(item, i) {
+      return (
+        '<div class="cart-line">' +
+          "<div>" +
+            "<strong>" + item.name + "</strong> <small>(" + item.label + ")</small><br/>" +
+            "<small>Rs. " + item.price + " × " + item.qty + " = Rs. " + (item.price * item.qty) + "</small>" +
+          "</div>" +
+          '<div class="qty-controls">' +
+            '<button type="button" class="qty-btn" onclick="changeQty(' + i + ', -1)">-</button>' +
+            "<span><strong>" + item.qty + "</strong></span>" +
+            '<button type="button" class="qty-btn" onclick="changeQty(' + i + ', 1)">+</button>' +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+  const t = getTotals();
+  document.getElementById("grandTotalText").textContent = "Rs. " + t.total;
+}
+
+function sendWhatsAppOrder() {
+  if (!cart.length) return alert("پہلے کارٹ میں کوئی ڈش شامل کریں۔");
+  const name = document.getElementById("custName").value.trim() || "گاہک";
+  const phone = document.getElementById("custPhone").value.trim() || "درج نہیں";
+  const addr = document.getElementById("custAddress").value.trim() || "درج نہیں";
+  const t = getTotals();
+
+  let msg = "*رسوئی (RASOI) - نیا آرڈر*\n";
+  msg += "نام: " + name + "\nفون: " + phone + "\nپتہ: " + addr + "\n";
+  if (customerLocationUrl) {
+    msg += "لوکیشن: " + customerLocationUrl + "\n";
+  }
+  msg += "----------------\n";
+  cart.forEach(function(x) {
+    msg += "• " + x.name + " (" + x.label + ") × " + x.qty + " = Rs. " + (x.price * x.qty) + "\n";
+  });
+  msg += "----------------\n*کل بل: Rs. " + t.total + "*";
+
+  const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank");
+}
+
+document.getElementById("searchInput").addEventListener("input", renderMenu);
+renderCategories();
+renderMenu();
+updateBar();
+</script>
 </body>
 </html>
