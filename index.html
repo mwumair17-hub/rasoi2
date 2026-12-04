@@ -10,24 +10,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fffdf5;
+      --bg: linear-gradient(160deg, #fffdf5 0%, #fef3c7 45%, #fae8ff 100%);
       --surface: #ffffff;
       --jamni: #4a1259;
       --jamni-dark: #2c0736;
       --gold: #facc15;
       --gold-light: #fef9c3;
+      --amber: #f59e0b;
+      --rose: #be185d;
+      --teal: #0f766e;
       --muted: #57534e;
-      --border: #f3e8c8;
+      --border: #ecd9ff;
       --wa: #16a34a;
-      --shadow-sm: 0 4px 12px rgba(74, 18, 89, 0.06);
-      --shadow-md: 0 10px 25px rgba(74, 18, 89, 0.14);
+      --shadow-sm: 0 6px 16px rgba(74, 18, 89, 0.08);
+      --shadow-md: 0 12px 28px rgba(74, 18, 89, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Noto Nastaliq Urdu", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
+      background-attachment: fixed;
       color: var(--jamni-dark);
       line-height: 1.85;
       padding-bottom: 100px;
@@ -41,7 +45,7 @@
     }
 
     header {
-      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
+      background: linear-gradient(135deg, #f59e0b 0%, #facc15 48%, #fde047 100%);
       color: var(--jamni-dark);
       padding: 18px 16px 22px;
       text-align: center;
@@ -53,15 +57,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(74, 18, 89, 0.10);
-      border: 1.5px solid var(--jamni);
-      color: var(--jamni-dark);
-      padding: 3px 14px;
+      background: var(--jamni-dark);
+      border: 1.5px solid #fde047;
+      color: #fde047;
+      padding: 3px 16px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
       margin-bottom: 10px;
       line-height: 1.4;
+      box-shadow: 0 4px 12px rgba(44, 7, 54, 0.2);
     }
 
     .top-banner-wrap {
@@ -78,12 +83,13 @@
       margin: 0 auto;
       border-radius: 14px;
       mix-blend-mode: multiply;
+      filter: brightness(0.94) contrast(1.04) saturate(1.04);
     }
 
     header .sub {
-      font-size: 0.94rem;
-      color: var(--jamni);
-      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--jamni-dark);
+      font-weight: 900;
       margin-top: 2px;
       line-height: 1.6;
     }
@@ -94,14 +100,14 @@
       justify-content: center;
       gap: 7px;
       margin-top: 8px;
-      padding: 5px 16px;
+      padding: 5px 18px;
       border-radius: 999px;
-      background: var(--jamni-dark);
+      background: linear-gradient(135deg, var(--jamni-dark), var(--jamni));
       color: #fde047;
       font-size: 0.85rem;
       font-weight: 800;
-      border: 1.5px solid var(--jamni);
-      box-shadow: 0 4px 12px rgba(44, 7, 54, 0.16);
+      border: 1.5px solid #fef08a;
+      box-shadow: 0 4px 14px rgba(44, 7, 54, 0.22);
       line-height: 1.5;
     }
 
@@ -125,19 +131,20 @@
       border: none;
       cursor: pointer;
       line-height: 1.4;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
-    .pill-wa { background: var(--wa); color: #fff; }
-    .pill-qr { background: var(--jamni-dark); color: #fde047; }
+    .pill-wa { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
+    .pill-qr { background: linear-gradient(135deg, var(--jamni-dark), #6b21a8); color: #fde047; }
 
     .sticky-nav {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 253, 245, 0.97);
-      border-bottom: 2px solid #f1dfab;
+      background: rgba(255, 251, 240, 0.96);
+      border-bottom: 2.5px solid #d8b4fe;
       padding: 10px 0 10px;
-      box-shadow: 0 4px 12px rgba(74, 18, 89, 0.05);
+      box-shadow: 0 6px 18px rgba(74, 18, 89, 0.08);
     }
 
     .controls {
@@ -167,7 +174,7 @@
     .search-box {
       width: 100%;
       padding: 8px 38px 8px 14px;
-      border: 2px solid #e5d49f;
+      border: 2px solid #c084fc;
       border-radius: 12px;
       font-size: 0.9rem;
       background: #fff;
@@ -179,6 +186,7 @@
     .search-box:focus {
       outline: none;
       border-color: var(--jamni);
+      box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.14);
     }
 
     .cat-bar-wrap {
@@ -198,7 +206,7 @@
       padding: 6px 13px;
       border-radius: 12px;
       border: 2px solid var(--jamni);
-      background: linear-gradient(135deg, #fef9c3, #fde047);
+      background: linear-gradient(135deg, #fde047, #fb923c);
       color: var(--jamni-dark);
       font-weight: 900;
       font-size: 0.8rem;
@@ -234,8 +242,8 @@
       gap: 6px;
       padding: 6px 15px;
       border-radius: 999px;
-      border: 1.5px solid #e5d49f;
-      background: #fff;
+      border: 1.5px solid #d8b4fe;
+      background: linear-gradient(135deg, #ffffff, #faf5ff);
       color: var(--jamni-dark);
       font-weight: 800;
       font-size: 0.84rem;
@@ -244,9 +252,9 @@
     }
 
     .cat-btn.active {
-      background: linear-gradient(135deg, #fde047, #eab308);
-      color: var(--jamni-dark);
-      border: 2px solid var(--jamni);
+      background: linear-gradient(135deg, var(--jamni-dark), #7e22ce);
+      color: #fde047;
+      border: 2px solid var(--amber);
       font-weight: 900;
     }
 
@@ -259,12 +267,13 @@
     .section-header {
       margin: 24px 0 14px;
       padding: 10px 16px;
-      background: linear-gradient(90deg, rgba(250,204,21,0.32), rgba(234,179,8,0.12));
-      border-right: 5px solid var(--jamni);
-      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(126, 34, 206, 0.16), rgba(245, 158, 11, 0.24), rgba(254, 249, 195, 0.5));
+      border-right: 5px solid var(--rose);
+      border-radius: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      box-shadow: var(--shadow-sm);
     }
 
     .section-title {
@@ -278,10 +287,10 @@
     }
 
     .section-count {
-      background: #fff;
-      color: var(--jamni);
+      background: linear-gradient(135deg, #fef9c3, #fde047);
+      color: var(--jamni-dark);
       border: 1.5px solid var(--jamni);
-      padding: 2px 10px;
+      padding: 2px 11px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
@@ -294,8 +303,9 @@
     }
 
     .item-card {
-      background: var(--surface);
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
       border: 1.5px solid var(--border);
+      border-top: 3px solid var(--amber);
       border-radius: 16px;
       padding: 16px;
       display: flex;
@@ -324,7 +334,7 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #fef9c3, #fde047);
+      background: linear-gradient(135deg, #fae8ff, #fde047);
       border: 1.5px solid var(--jamni);
       color: var(--jamni-dark);
       display: flex;
@@ -353,13 +363,13 @@
       flex-wrap: wrap;
       gap: 8px;
       padding-top: 8px;
-      border-top: 1px dashed #e5d49f;
+      border-top: 1px dashed #d8b4fe;
     }
 
     .add-btn {
       flex: 1 1 115px;
-      background: var(--gold-light);
-      border: 1.5px solid #ca8a04;
+      background: linear-gradient(135deg, #fef9c3, #fde68a);
+      border: 1.5px solid #d97706;
       color: var(--jamni-dark);
       padding: 7px 10px;
       border-radius: 10px;
@@ -371,7 +381,7 @@
     }
 
     .add-btn:hover {
-      background: var(--gold);
+      background: linear-gradient(135deg, #facc15, #f59e0b);
       border-color: var(--jamni);
     }
 
@@ -382,16 +392,16 @@
       right: 12px;
       max-width: 1096px;
       margin: 0 auto;
-      background: linear-gradient(135deg, #fde047, #eab308);
-      color: var(--jamni-dark);
+      background: linear-gradient(135deg, var(--jamni-dark) 0%, #6b21a8 55%, #b45309 100%);
+      color: #fde047;
       padding: 12px 18px;
       border-radius: 16px;
-      border: 2.5px solid var(--jamni);
+      border: 2.5px solid #fde047;
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 50;
-      box-shadow: 0 10px 28px rgba(74, 18, 89, 0.22);
+      box-shadow: 0 12px 30px rgba(44, 7, 54, 0.35);
     }
 
     .cart-info {
@@ -400,7 +410,7 @@
       gap: 10px;
       font-size: 0.9rem;
       font-weight: 800;
-      color: var(--jamni-dark);
+      color: #fde047;
       line-height: 1.5;
     }
 
@@ -418,9 +428,9 @@
       line-height: 1.4;
     }
 
-    .btn-accent { background: var(--jamni-dark); color: #fde047; }
-    .btn-success { background: var(--wa); color: #fff; }
-    .btn-loc { background: var(--jamni); color: #fde047; padding: 7px 13px; font-size: 0.82rem; margin-top: 7px; }
+    .btn-accent { background: linear-gradient(135deg, #fde047, #f59e0b); color: var(--jamni-dark); }
+    .btn-success { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
+    .btn-loc { background: linear-gradient(135deg, var(--jamni), #7e22ce); color: #fde047; padding: 7px 13px; font-size: 0.82rem; margin-top: 7px; }
 
     .modal-backdrop {
       display: none;
@@ -494,8 +504,8 @@
     .loc-status { font-size: 0.8rem; color: var(--muted); margin-top: 5px; word-break: break-all; line-height: 1.6; }
 
     .summary-box {
-      background: #fefce8;
-      border: 1.5px solid #eab308;
+      background: linear-gradient(135deg, #fefce8, #fae8ff);
+      border: 1.5px solid #d97706;
       border-radius: 12px;
       padding: 12px 14px;
       margin-top: 14px;
@@ -519,8 +529,7 @@
       padding: 8px;
       background: #fff;
     }
-  </style>
-</head>
+  </style></head>
 <body>
 
 <header>
